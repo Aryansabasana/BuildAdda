@@ -1,0 +1,21 @@
+<svg width="1200" height="520" viewBox="0 0 1200 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="520" fill="#0B0D12"/>
+  <defs>
+    <radialGradient id="sysGlow" cx="68%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C8FF00" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#FF5500" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B0D12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#sysGlow)"/>
+  <path d="M0 104H1200M0 208H1200M0 312H1200M0 416H1200" stroke="#1D222E" stroke-width="1"/>
+  <path d="M150 0V520M300 0V520M450 0V520M600 0V520M750 0V520M900 0V520M1050 0V520" stroke="#1D222E" stroke-width="1"/>
+  <path d="M680 120L880 60L1060 170L860 230L680 120Z" stroke="#C8FF00" stroke-width="1.5" fill="#C8FF00" fill-opacity="0.06"/>
+  <path d="M680 120V310L860 420V230" stroke="#F8FAFC" stroke-opacity="0.55" stroke-width="1.4"/>
+  <path d="M1060 170V360L860 420" stroke="#F8FAFC" stroke-opacity="0.35" stroke-width="1.4"/>
+  <path d="M880 60V250L1060 360" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+  <rect x="852" y="222" width="16" height="16" fill="#C8FF00"/>
+  <rect x="674" y="114" width="12" height="12" fill="#FF5500"/>
+  <text x="64" y="70" fill="#9CA3AF" font-family="monospace" font-size="13" letter-spacing="2.5">ARENA 02 // CORE INFRASTRUCTURE &amp; COMPILERS</text>
+  <text x="64" y="464" fill="#C8FF00" font-family="monospace" font-size="12" letter-spacing="2">KERNEL_BUILD // DETERMINISTIC EXECUTION</text>
+</svg>

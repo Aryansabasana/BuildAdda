@@ -1,0 +1,20 @@
+<svg width="1200" height="520" viewBox="0 0 1200 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="520" fill="#080B10"/>
+  <defs>
+    <radialGradient id="climGlow" cx="72%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#C8FF00" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#080B10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#climGlow)"/>
+  <path d="M0 320C220 260 360 380 580 290C800 200 940 310 1200 210" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.6"/>
+  <path d="M0 360C240 300 390 420 610 330C830 240 970 350 1200 250" stroke="#C8FF00" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M0 400C260 340 420 450 640 370C860 280 1000 390 1200 290" stroke="#2D3748" stroke-width="1"/>
+  <circle cx="880" cy="210" r="130" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="880" cy="210" r="82" stroke="#C8FF00" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <circle cx="880" cy="210" r="10" fill="#C8FF00"/>
+  <line x1="880" y1="50" x2="880" y2="370" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="64" y="70" fill="#9CA3AF" font-family="monospace" font-size="13" letter-spacing="2.5">ARENA 03 // CLIMATE TELEMETRY &amp; CIVIC GRID</text>
+  <text x="64" y="464" fill="#38BDF8" font-family="monospace" font-size="12" letter-spacing="2">SAT_UPLINK // OPEN ENERGY FORECAST</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg width="1200" height="520" viewBox="0 0 1200 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="520" fill="#090A0F"/>
+  <defs>
+    <radialGradient id="aiGlow" cx="72%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FF5500" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#aiGlow)"/>
+  <path d="M0 130H1200M0 260H1200M0 390H1200" stroke="#1E2230" stroke-width="1"/>
+  <path d="M200 0V520M400 0V520M600 0V520M800 0V520M1000 0V520" stroke="#1E2230" stroke-width="1"/>
+  <circle cx="860" cy="240" r="170" stroke="#2D3347" stroke-width="1.2" stroke-dasharray="6 6"/>
+  <circle cx="860" cy="240" r="118" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.4"/>
+  <circle cx="860" cy="240" r="64" stroke="#FF5500" stroke-width="2"/>
+  <polygon points="860,110 972,175 972,305 860,370 748,305 748,175" stroke="#F8FAFC" stroke-opacity="0.5" stroke-width="1.2"/>
+  <line x1="620" y1="240" x2="1100" y2="240" stroke="#FF5500" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="860" y1="40" x2="860" y2="440" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+  <rect x="852" y="232" width="16" height="16" fill="#FF5500"/>
+  <rect x="64" y="62" width="8" height="8" fill="#C8FF00"/>
+  <text x="84" y="70" fill="#9CA3AF" font-family="monospace" font-size="13" letter-spacing="2.5">ARENA 01 // AUTONOMOUS SYSTEMS &amp; NEURAL OPS</text>
+  <text x="64" y="464" fill="#F8FAFC" font-family="monospace" font-size="12" letter-spacing="2">NODE_SYNC: ACTIVE // SANDBOX TELEMETRY</text>
+</svg>

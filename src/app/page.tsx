@@ -1,69 +1,143 @@
-import Image from "next/image";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { HomeArenaClient } from "@/components/home/HomeArenaClient";
+import { ensureSeeded } from "@/lib/seed";
+import { getCurrentUser } from "@/lib/auth";
+import { Hackathon } from "@/models/Hackathon";
+import { Registration } from "@/models/Registration";
+import { Submission } from "@/models/Submission";
+import { Category } from "@/models/PlatformMeta";
+import { formatDate } from "@/lib/utils";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  await ensureSeeded();
+  const currentUser = await getCurrentUser();
+
+  const [
+    approvedHackathons,
+    totalRegistrationsFromRecords,
+    totalSubmissions,
+    evaluatedCount,
+    categoriesRaw,
+    winningSubmissions,
+  ] = await Promise.all([
+    Hackathon.find({ status: { $in: ["approved", "completed"] } })
+      .sort({ featured: -1, startDate: 1 })
+      .lean(),
+    Registration.countDocuments({ status: { $ne: "withdrawn" } }),
+    Submission.countDocuments(),
+    Submission.countDocuments({ status: "evaluated" }),
+    Category.find().sort({ sortOrder: 1 }).lean(),
+    Submission.find({ featuredWinner: true })
+      .sort({ rank: 1, averageScore: -1 })
+      .limit(3)
+      .populate("hackathonId", "title slug")
+      .lean(),
+  ]);
+
+  const upcomingHackathons = approvedHackathons
+    .filter((h) => h.status === "approved")
+    .slice(0, 3)
+    .map((h) => ({
+      _id: String(h._id),
+      title: h.title,
+      slug: h.slug,
+      tagline: h.tagline,
+      bannerUrl: h.bannerUrl,
+      organizerName: h.organizerName,
+      status: h.status,
+      mode: h.mode,
+      difficulty: h.difficulty,
+      categories: h.categories || [],
+      technologies: h.technologies || [],
+      prizePool: h.prizePool,
+      prizePoolAmount: h.prizePoolAmount || 0,
+      registrationDeadline: new Date(h.registrationDeadline).toISOString(),
+      startDate: new Date(h.startDate).toISOString(),
+      endDate: new Date(h.endDate).toISOString(),
+      registrationsCount: h.registrationsCount || 0,
+    }));
+
+  const totalPrizePool = approvedHackathons.reduce(
+    (sum, h) => sum + (h.prizePoolAmount || 0),
+    0
+  );
+  const aggregatedBuilders = approvedHackathons.reduce(
+    (sum, h) => sum + (h.registrationsCount || 0),
+    0
+  );
+  const builderCount = Math.max(aggregatedBuilders, totalRegistrationsFromRecords);
+
+  const categoryCounts = new Map<string, number>();
+  for (const h of approvedHackathons) {
+    for (const cat of h.categories || []) {
+      categoryCounts.set(cat, (categoryCounts.get(cat) || 0) + 1);
+    }
+  }
+
+  const categories = categoriesRaw.map((c) => ({
+    _id: String(c._id),
+    name: c.name,
+    description: c.description,
+    count: categoryCounts.get(c.name) || 0,
+  }));
+
+  const winners = winningSubmissions.map((w) => {
+    const hack = w.hackathonId as unknown as { title?: string; slug?: string } | null;
+    return {
+      _id: String(w._id),
+      projectName: w.projectName,
+      tagline: w.tagline,
+      track: w.track,
+      technologies: w.technologies || [],
+      averageScore: w.averageScore || 0,
+      rank: w.rank,
+      awardTitle: w.awardTitle,
+      githubUrl: w.githubUrl,
+      hackathonTitle: hack?.title || "HACKORA Championship",
+      hackathonSlug: hack?.slug || "hackora-autumn-buildathon-2026",
+    };
+  });
+
+  const marqueeItems = [
+    ...upcomingHackathons.map(
+      (h) => `${h.title} · ${h.prizePool} · DEADLINE ${formatDate(h.registrationDeadline)}`
+    ),
+    `${builderCount} COMPETITORS REGISTERED ACROSS ${approvedHackathons.length} ARENAS`,
+    `${evaluatedCount} PROJECTS EVALUATED WITH VERIFIED CREDENTIALS`,
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen flex flex-col bg-[#07070A] text-[#F8FAFC]">
+      <Navbar
+        initialUser={
+          currentUser
+            ? {
+                id: currentUser.id,
+                name: currentUser.name,
+                email: currentUser.email,
+                role: currentUser.role,
+                emailVerified: currentUser.emailVerified,
+              }
+            : null
+        }
+      />
+
+      <HomeArenaClient
+        upcomingHackathons={upcomingHackathons}
+        allCount={approvedHackathons.length}
+        totalPrizePool={totalPrizePool}
+        builderCount={builderCount}
+        evaluatedCount={evaluatedCount}
+        totalSubmissions={totalSubmissions}
+        categories={categories}
+        winners={winners}
+        marqueeItems={marqueeItems}
+      />
+
+      <Footer />
     </div>
   );
 }
