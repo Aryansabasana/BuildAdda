@@ -67,7 +67,7 @@ export default async function AboutPage() {
         <div className="border-b border-[#232734] divide-y divide-[#232734] mb-16">
           {principles.map((p) => (
             <div key={p.num} className="py-8 numbered-row">
-              <span className="font-mono text-[12px] font-bold text-[#FF5500]">{p.num}//</span>
+              <span className="font-mono text-[12px] font-bold text-[#FF5500]">{p.num}{"//"}</span>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                 <h2 className="md:col-span-4 text-[20px] font-semibold text-[#F8FAFC]">
                   {p.title}

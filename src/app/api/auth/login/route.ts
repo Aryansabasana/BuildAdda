@@ -32,10 +32,20 @@ export async function POST(req: Request) {
       );
     }
 
+    if (!user.passwordHash) {
+      return NextResponse.json(
+        { error: "This account uses Google Sign-In. Please click Continue with Google." },
+        { status: 400 }
+      );
+    }
+
     const valid = await verifyPassword(parsed.data.password, user.passwordHash);
     if (!valid) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
     }
+
+    user.lastLoginAt = new Date();
+    await user.save();
 
     await setSessionCookie({
       userId: String(user._id),

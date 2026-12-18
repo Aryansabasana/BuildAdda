@@ -47,7 +47,8 @@ export default async function HackathonDetailPage({
 
   const regState = getRegistrationStatus(hackathon.registrationDeadline, hackathon.endDate);
   const registrationClosed =
-    new Date(hackathon.registrationDeadline).getTime() < Date.now() ||
+    regState.key === "closed" ||
+    regState.key === "completed" ||
     hackathon.status === "completed";
 
   return (

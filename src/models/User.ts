@@ -1,11 +1,16 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
 export type UserRole = "participant" | "organizer" | "judge" | "admin";
+export type AuthProvider = "local" | "google" | "hybrid";
 
 export interface IUser extends Document {
   name: string;
   email: string;
-  passwordHash: string;
+  passwordHash?: string;
+  authProvider: AuthProvider;
+  googleId?: string;
+  avatarUrl: string;
+  lastLoginAt?: Date;
   role: UserRole;
   emailVerified: boolean;
   verificationToken?: string;
@@ -27,7 +32,11 @@ const UserSchema = new Schema<IUser>(
   {
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
-    passwordHash: { type: String, required: true },
+    passwordHash: { type: String, required: false },
+    authProvider: { type: String, enum: ["local", "google", "hybrid"], default: "local" },
+    googleId: { type: String, index: true, sparse: true },
+    avatarUrl: { type: String, default: "" },
+    lastLoginAt: { type: Date },
     role: {
       type: String,
       enum: ["participant", "organizer", "judge", "admin"],

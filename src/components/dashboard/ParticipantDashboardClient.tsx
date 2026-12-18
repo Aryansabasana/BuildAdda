@@ -362,8 +362,10 @@ export function ParticipantDashboardClient({ initialData }: DashboardProps) {
     { key: "settings", label: "Profile Settings", icon: Settings },
   ];
 
+  const [now] = useState(() => Date.now());
+
   const upcomingDeadlines = data.registrations
-    .filter((r) => r.hackathonId && new Date(r.hackathonId.endDate).getTime() >= Date.now())
+    .filter((r) => r.hackathonId && new Date(r.hackathonId.endDate).getTime() >= now)
     .sort(
       (a, b) =>
         new Date(a.hackathonId!.registrationDeadline).getTime() -

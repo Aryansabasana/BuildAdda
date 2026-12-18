@@ -30,19 +30,20 @@ export function Navbar({ initialUser }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [user, setUser] = useState<SessionUserSummary | null>(initialUser ?? null);
+  const [fetchedUser, setFetchedUser] = useState<SessionUserSummary | null>(null);
+  const [loggedOut, setLoggedOut] = useState(false);
 
   useEffect(() => {
     if (initialUser !== undefined) {
-      setUser(initialUser);
       return;
     }
     let mounted = true;
     fetch("/api/auth/me", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (mounted && data?.user) {
-          setUser(data.user);
+        if (mounted) {
+          setFetchedUser(data?.user ?? null);
+          setLoggedOut(false);
         }
       })
       .catch(() => {});
@@ -51,9 +52,12 @@ export function Navbar({ initialUser }: NavbarProps) {
     };
   }, [initialUser, pathname]);
 
+  const user = loggedOut ? null : initialUser !== undefined ? initialUser : fetchedUser;
+
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
-    setUser(null);
+    setLoggedOut(true);
+    setFetchedUser(null);
     setMobileOpen(false);
     router.push("/");
     router.refresh();

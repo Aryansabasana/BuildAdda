@@ -27,7 +27,7 @@ export function SectionHeader({
     <div className={cn("border-t border-[#232734] pt-8 pb-10", className)}>
       <div className="numbered-row">
         <span className="font-mono text-[12px] font-semibold tracking-[0.12em] text-[#FF5500] tabular-num pt-1">
-          {number}//
+          {number}{"//"}
         </span>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div className="max-w-2xl">

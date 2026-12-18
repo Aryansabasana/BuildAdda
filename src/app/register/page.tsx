@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/Button";
+import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -55,7 +56,18 @@ export default function RegisterPage() {
             projects.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5 border-t border-[#232734] pt-8">
+          <div className="mt-8 border-t border-[#232734] pt-8 space-y-5">
+            <GoogleAuthButton label="Sign up with Google" />
+
+            <div className="flex items-center gap-3">
+              <div className="h-px flex-1 bg-[#232734]" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7C8598]">
+                Or register with email
+              </span>
+              <div className="h-px flex-1 bg-[#232734]" />
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
               <div className="border border-[#FF5500] bg-[#FF5500]/10 px-4 py-3 text-[13px] text-[#F8FAFC]">
                 {error}
@@ -122,11 +134,12 @@ export default function RegisterPage() {
               />
             </div>
 
-            <Button type="submit" disabled={loading} variant="primary" size="lg" className="w-full">
-              <span>{loading ? "Creating Account..." : "Continue to Verification"}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Button>
-          </form>
+              <Button type="submit" disabled={loading} variant="primary" size="lg" className="w-full">
+                <span>{loading ? "Creating Account..." : "Continue to Verification"}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Button>
+            </form>
+          </div>
 
           <p className="mt-6 text-[13px] text-[#7C8598]">
             Already registered?{" "}

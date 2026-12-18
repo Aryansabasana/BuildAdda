@@ -30,6 +30,8 @@ export interface AuthUser {
   skills: string[];
   githubUrl: string;
   portfolioUrl: string;
+  avatarUrl: string;
+  authProvider: "local" | "google" | "hybrid";
   status: "active" | "suspended";
 }
 
@@ -113,6 +115,8 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
     skills: user.skills || [],
     githubUrl: user.githubUrl || "",
     portfolioUrl: user.portfolioUrl || "",
+    avatarUrl: user.avatarUrl || "",
+    authProvider: user.authProvider || "local",
     status: user.status,
   };
 }
