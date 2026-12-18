@@ -5,7 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { StatusTag } from "@/components/ui/StatusTag";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { ensureSeeded } from "@/lib/seed";
+import { connectDB } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { Hackathon } from "@/models/Hackathon";
 import { Submission } from "@/models/Submission";
@@ -20,7 +20,7 @@ export default async function HackathonResultsPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  await ensureSeeded();
+  await connectDB();
   const { slug } = await params;
   const currentUser = await getCurrentUser();
 

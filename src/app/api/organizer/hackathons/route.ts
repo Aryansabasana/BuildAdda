@@ -8,7 +8,10 @@ import { slugify } from "@/lib/utils";
 export async function POST(req: Request) {
   try {
     const user = await getCurrentUser();
-    if (!user || (user.role !== "organizer" && user.role !== "admin")) {
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (user.role !== "organizer" && user.role !== "admin") {
       return NextResponse.json({ error: "Organizer permission required." }, { status: 403 });
     }
 

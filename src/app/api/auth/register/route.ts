@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { connectDB } from "@/lib/db";
-import { ensureSeeded } from "@/lib/seed";
 import { User } from "@/models/User";
 import { Notification } from "@/models/Notification";
 import { hashPassword, generateToken, setSessionCookie } from "@/lib/auth";
@@ -11,13 +10,11 @@ const registerSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Enter a valid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
-  role: z.enum(["participant", "organizer"]).default("participant"),
   organization: z.string().optional(),
 });
 
 export async function POST(req: Request) {
   try {
-    await ensureSeeded();
     await connectDB();
 
     const settings = await PlatformSetting.findOne({ key: "global" }).lean();
@@ -29,6 +26,15 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
+
+    // Prevent privilege escalation via role tampering in registration payload
+    if (body && typeof body === "object" && "role" in body && body.role !== "participant") {
+      return NextResponse.json(
+        { error: "Public registration only supports participant accounts." },
+        { status: 403 }
+      );
+    }
+
     const parsed = registerSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -37,7 +43,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const { name, email, password, role, organization } = parsed.data;
+    const { name, email, password, organization } = parsed.data;
     const normalizedEmail = email.toLowerCase().trim();
 
     const existing = await User.findOne({ email: normalizedEmail });
@@ -51,11 +57,12 @@ export async function POST(req: Request) {
     const passwordHash = await hashPassword(password);
     const verificationToken = generateToken(16);
 
+    // Public registration always assigns the participant role
     const user = await User.create({
       name: name.trim(),
       email: normalizedEmail,
       passwordHash,
-      role,
+      role: "participant",
       emailVerified: false,
       verificationToken,
       profileCompleted: false,
@@ -64,7 +71,7 @@ export async function POST(req: Request) {
 
     await Notification.create({
       userId: user._id,
-      title: "Welcome to HACKORA",
+      title: "Welcome to BuildAdda",
       message: "Complete your builder profile and verify your email to unlock full event features.",
       type: "system",
       link: "/profile-setup",
@@ -73,7 +80,7 @@ export async function POST(req: Request) {
     await setSessionCookie({
       userId: String(user._id),
       email: user.email,
-      role: user.role,
+      role: "participant",
       name: user.name,
     });
 
@@ -83,7 +90,7 @@ export async function POST(req: Request) {
           id: String(user._id),
           name: user.name,
           email: user.email,
-          role: user.role,
+          role: "participant",
           emailVerified: user.emailVerified,
           profileCompleted: user.profileCompleted,
         },

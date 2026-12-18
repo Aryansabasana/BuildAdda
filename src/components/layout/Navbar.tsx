@@ -11,7 +11,7 @@ export interface SessionUserSummary {
   id: string;
   name: string;
   email: string;
-  role: "participant" | "organizer" | "admin";
+  role: "participant" | "organizer" | "judge" | "admin";
   emailVerified?: boolean;
 }
 
@@ -22,7 +22,7 @@ interface NavbarProps {
 const navLinks = [
   { label: "Explore Arenas", href: "/hackathons" },
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "For Organizers", href: "/#for-organizers" },
+  { label: "Verify Credential", href: "/verify" },
   { label: "About", href: "/about" },
 ];
 
@@ -64,7 +64,11 @@ export function Navbar({ initialUser }: NavbarProps) {
       ? "/admin"
       : user?.role === "organizer"
         ? "/organizer"
-        : "/dashboard";
+        : user?.role === "judge"
+          ? "/judge"
+          : "/dashboard";
+
+  const canJudge = user?.role === "organizer" || user?.role === "admin";
 
   return (
     <header className="sticky top-0 z-40 bg-[#07070A]/92 backdrop-blur-md border-b border-[#232734]">
@@ -98,17 +102,19 @@ export function Navbar({ initialUser }: NavbarProps) {
         <div className="hidden lg:flex items-center gap-3">
           {user ? (
             <>
-              <Link
-                href="/judge"
-                className={cn(
-                  "px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] border transition-colors",
-                  pathname.startsWith("/judge")
-                    ? "border-[#38BDF8] text-[#38BDF8] bg-[#38BDF8]/10"
-                    : "border-[#232734] text-[#B4BCCB] hover:text-[#F8FAFC] hover:border-[#363C50]"
-                )}
-              >
-                Judging
-              </Link>
+              {canJudge && (
+                <Link
+                  href="/judge"
+                  className={cn(
+                    "px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] border transition-colors",
+                    pathname.startsWith("/judge")
+                      ? "border-[#38BDF8] text-[#38BDF8] bg-[#38BDF8]/10"
+                      : "border-[#232734] text-[#B4BCCB] hover:text-[#F8FAFC] hover:border-[#363C50]"
+                  )}
+                >
+                  Judging
+                </Link>
+              )}
               <Link
                 href={workspaceHref}
                 className="inline-flex items-center gap-2 px-4 py-2 font-mono text-[12px] font-semibold uppercase tracking-[0.06em] bg-[#C8FF00] text-[#07070A] hover:bg-[#FF5500] hover:text-[#FFFFFF] transition-colors arena-cut-sm"
@@ -139,7 +145,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                 className="inline-flex items-center gap-1.5 px-4 py-2 font-mono text-[12px] font-semibold uppercase tracking-[0.08em] bg-[#C8FF00] text-[#07070A] hover:bg-[#FF5500] hover:text-[#FFFFFF] transition-colors arena-cut-sm"
               >
                 <Zap className="w-3.5 h-3.5" />
-                <span>Enter Arena</span>
+                <span>Sign Up</span>
               </Link>
             </>
           )}
@@ -184,13 +190,15 @@ export function Navbar({ initialUser }: NavbarProps) {
                   >
                     Open Console
                   </Link>
-                  <Link
-                    href="/judge"
-                    onClick={() => setMobileOpen(false)}
-                    className="w-full py-2.5 text-center font-mono text-[12px] uppercase border border-[#363C50] text-[#F8FAFC]"
-                  >
-                    Judging Portal
-                  </Link>
+                  {canJudge && (
+                    <Link
+                      href="/judge"
+                      onClick={() => setMobileOpen(false)}
+                      className="w-full py-2.5 text-center font-mono text-[12px] uppercase border border-[#363C50] text-[#F8FAFC]"
+                    >
+                      Judging Portal
+                    </Link>
+                  )}
                   <button
                     onClick={handleLogout}
                     className="w-full py-2.5 text-center font-mono text-[12px] uppercase border border-[#232734] text-[#B4BCCB] cursor-pointer"
@@ -212,7 +220,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                     onClick={() => setMobileOpen(false)}
                     className="w-full py-2.5 text-center font-mono text-[12px] font-semibold uppercase bg-[#C8FF00] text-[#07070A] arena-cut-sm"
                   >
-                    Enter Arena
+                    Sign Up
                   </Link>
                 </>
               )}

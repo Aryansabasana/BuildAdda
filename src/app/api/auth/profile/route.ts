@@ -22,6 +22,13 @@ export async function PATCH(req: Request) {
     }
 
     const body = await req.json();
+    if (body && typeof body === "object" && "role" in body) {
+      return NextResponse.json(
+        { error: "Role modifications are not permitted through profile settings." },
+        { status: 403 }
+      );
+    }
+
     const parsed = profileSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(

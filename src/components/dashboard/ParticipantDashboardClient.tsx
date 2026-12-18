@@ -716,7 +716,7 @@ export function ParticipantDashboardClient({ initialData }: DashboardProps) {
                       required
                       value={joinCode}
                       onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                      placeholder="HKR-MNL842"
+                      placeholder="HKR-XXXXXX"
                       className={`${inputClass} font-mono uppercase`}
                     />
                   </div>
@@ -884,7 +884,7 @@ export function ParticipantDashboardClient({ initialData }: DashboardProps) {
                                   [team._id]: e.target.value,
                                 }))
                               }
-                              placeholder="Invite teammate by HACKORA email..."
+                              placeholder="Invite teammate by BuildAdda email..."
                               className="flex-1 border border-[#232734] bg-[#07070A] px-3 py-2 text-[13px] text-[#F8FAFC]"
                             />
                             <Button
@@ -950,7 +950,7 @@ export function ParticipantDashboardClient({ initialData }: DashboardProps) {
                       required
                       value={projName}
                       onChange={(e) => setProjName(e.target.value)}
-                      placeholder="Vellum Sandbox"
+                      placeholder="Project name"
                       className={inputClass}
                     />
                   </div>
@@ -1066,7 +1066,7 @@ export function ParticipantDashboardClient({ initialData }: DashboardProps) {
                     rows={3}
                     value={projContrib}
                     onChange={(e) => setProjContrib(e.target.value)}
-                    placeholder="Elena Vance | Systems Lead | Built snapshot engine"
+                    placeholder="Member Name | Role | Contribution summary"
                     className={`${inputClass} font-mono text-[12px]`}
                   />
                 </div>

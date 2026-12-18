@@ -17,7 +17,10 @@ export async function POST(
 ) {
   try {
     const user = await getCurrentUser();
-    if (!user || (user.role !== "organizer" && user.role !== "admin")) {
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (user.role !== "organizer" && user.role !== "admin") {
       return NextResponse.json({ error: "Organizer access required." }, { status: 403 });
     }
 
@@ -59,7 +62,7 @@ export async function POST(
       const targetUser = await User.findOne({ email });
       if (!targetUser) {
         return NextResponse.json(
-          { error: `No HACKORA account found for ${email}.` },
+          { error: `No BuildAdda account found for ${email}.` },
           { status: 404 }
         );
       }

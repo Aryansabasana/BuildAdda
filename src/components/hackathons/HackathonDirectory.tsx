@@ -315,11 +315,28 @@ export function HackathonDirectory({
       {hackathons.length === 0 ? (
         <EmptyState
           icon={SlidersHorizontal}
-          label="00 // NO MATCHES"
-          title="No arenas match these filters."
-          description="Adjust your technology, difficulty, or date filters to view more hackathons."
-          actionLabel="Clear All Filters"
-          onAction={resetAll}
+          label="00 // NO HACKATHONS"
+          title="No hackathons available yet."
+          description={
+            q || mode !== "all" || tech !== "all" || category !== "all" || minPrize !== "0" || regStatus !== "all" || dateFilter !== "all" || difficulty !== "all"
+              ? "Adjust your technology, difficulty, or date filters to view more hackathons."
+              : "No approved hackathons are listed yet. Create a participant account or check back soon for upcoming launches."
+          }
+          actionLabel={
+            q || mode !== "all" || tech !== "all" || category !== "all" || minPrize !== "0" || regStatus !== "all" || dateFilter !== "all" || difficulty !== "all"
+              ? "Clear All Filters"
+              : "Participant Sign Up"
+          }
+          onAction={
+            q || mode !== "all" || tech !== "all" || category !== "all" || minPrize !== "0" || regStatus !== "all" || dateFilter !== "all" || difficulty !== "all"
+              ? resetAll
+              : undefined
+          }
+          actionHref={
+            q || mode !== "all" || tech !== "all" || category !== "all" || minPrize !== "0" || regStatus !== "all" || dateFilter !== "all" || difficulty !== "all"
+              ? undefined
+              : "/register"
+          }
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

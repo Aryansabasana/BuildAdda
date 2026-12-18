@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -31,8 +30,8 @@ export default function VerifyIndexPage() {
             Verify a <span className="text-[#C8FF00]">certificate.</span>
           </h1>
           <p className="mt-3 text-[15px] text-[#B4BCCB] leading-relaxed">
-            Enter a HACKORA certificate identifier to verify its authenticity, recipient, award
-            tier, and issuing hackathon.
+            Enter a BuildAdda certificate identifier to verify its authenticity, recipient, award
+            tier, and issuing hackathon directly against the MongoDB registry.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-4 border-t border-[#232734] pt-8">
@@ -46,7 +45,7 @@ export default function VerifyIndexPage() {
                 required
                 value={certId}
                 onChange={(e) => setCertId(e.target.value)}
-                placeholder="HKR-2026-9A14-001"
+                placeholder="HKR-YYYY-XXXX-000"
                 className="w-full border border-[#232734] bg-[#0D0F14] px-4 py-3 font-mono text-[14px] text-[#F8FAFC] uppercase focus:border-[#C8FF00] focus:outline-none"
               />
             </div>
@@ -55,21 +54,6 @@ export default function VerifyIndexPage() {
               <ArrowUpRight className="w-4 h-4" />
             </Button>
           </form>
-
-          <div className="mt-8 border border-[#232734] bg-[#0D0F14] p-5">
-            <p className="editorial-label text-[#FF5500] mb-2">Sample Registry Records</p>
-            <div className="flex flex-wrap gap-4 font-mono text-[12px] text-[#38BDF8]">
-              <Link href="/verify/HKR-2026-9A14-001" className="underline hover:text-[#C8FF00]">
-                HKR-2026-9A14-001
-              </Link>
-              <Link href="/verify/HKR-2026-9A14-002" className="underline hover:text-[#C8FF00]">
-                HKR-2026-9A14-002
-              </Link>
-              <Link href="/verify/HKR-2026-4C81-003" className="underline hover:text-[#C8FF00]">
-                HKR-2026-4C81-003
-              </Link>
-            </div>
-          </div>
         </div>
       </main>
       <Footer />

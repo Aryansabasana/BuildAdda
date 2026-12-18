@@ -1,6 +1,5 @@
+import dns from "node:dns";
 import mongoose from "mongoose";
-
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/hackora";
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -17,16 +16,36 @@ if (!global.mongooseCache) {
   global.mongooseCache = cached;
 }
 
+async function ensureSrvResolution(uri: string): Promise<void> {
+  if (!uri.startsWith("mongodb+srv://")) return;
+  try {
+    const host = new URL(uri.replace("mongodb+srv://", "https://")).hostname;
+    await dns.promises.resolveSrv(`_mongodb._tcp.${host}`);
+  } catch {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+  }
+}
+
 export async function connectDB(): Promise<typeof mongoose> {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error(
+      "MONGODB_URI environment variable is not defined. Configure it in .env.local or your deployment environment."
+    );
+  }
+
   if (cached.conn) {
     return cached.conn;
   }
 
   if (!cached.promise) {
-    cached.promise = mongoose
-      .connect(MONGODB_URI, {
-        bufferCommands: false,
-      })
+    cached.promise = ensureSrvResolution(uri)
+      .then(() =>
+        mongoose.connect(uri, {
+          bufferCommands: false,
+          maxPoolSize: 10,
+        })
+      )
       .then((m) => m);
   }
 

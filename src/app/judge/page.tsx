@@ -2,8 +2,8 @@ import { redirect } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { JudgePortalClient } from "@/components/judge/JudgePortalClient";
-import { ensureSeeded } from "@/lib/seed";
-import { getCurrentUser } from "@/lib/auth";
+import { connectDB } from "@/lib/db";
+import { getCurrentUser, getRoleHomePath } from "@/lib/auth";
 import { JudgeAssignment } from "@/models/JudgeAssignment";
 import { Hackathon } from "@/models/Hackathon";
 import { Submission } from "@/models/Submission";
@@ -14,16 +14,19 @@ import "@/models/User";
 export const dynamic = "force-dynamic";
 
 export default async function JudgePage() {
-  await ensureSeeded();
+  await connectDB();
   const user = await getCurrentUser();
   if (!user) {
     redirect("/login");
   }
 
+  if (user.role !== "judge" && user.role !== "organizer" && user.role !== "admin") {
+    redirect(getRoleHomePath(user.role));
+  }
+
   const assignments = await JudgeAssignment.find({ userId: user.id }).lean();
   const assignedHackIds = assignments.map((a) => String(a.hackathonId));
 
-  // Also include organizer's own events if organizer/admin
   let extraHackIds: string[] = [];
   if (user.role === "organizer") {
     const owned = await Hackathon.find({ organizerId: user.id }, { _id: 1 }).lean();

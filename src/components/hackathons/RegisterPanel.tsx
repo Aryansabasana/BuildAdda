@@ -228,7 +228,7 @@ export function RegisterPanel({
         <div className="pt-2">
           {reportSent ? (
             <p className="font-mono text-[11px] text-[#C8FF00]">
-              Report dispatched to HACKORA moderation.
+              Report dispatched to BuildAdda moderation.
             </p>
           ) : !showReport ? (
             <button

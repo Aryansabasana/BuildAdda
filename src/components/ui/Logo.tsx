@@ -24,7 +24,7 @@ export function Logo({ href = "/", size = "md", className }: LogoProps) {
     >
       <span className="inline-flex items-center justify-center w-2.5 h-2.5 bg-[#FF5500] arena-cut-sm" />
       <span>
-        HACK<span className="text-[#C8FF00]">ORA</span>
+        BUILD<span className="text-[#C8FF00]">ADDA</span>
       </span>
     </span>
   );

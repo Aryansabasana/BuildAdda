@@ -2,8 +2,7 @@ import { redirect } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ParticipantDashboardClient } from "@/components/dashboard/ParticipantDashboardClient";
-import { ensureSeeded } from "@/lib/seed";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, getRoleHomePath } from "@/lib/auth";
 import { Registration } from "@/models/Registration";
 import { Team } from "@/models/Team";
 import { TeamMember } from "@/models/TeamMember";
@@ -15,10 +14,12 @@ import "@/models/Hackathon";
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  await ensureSeeded();
   const user = await getCurrentUser();
   if (!user) {
     redirect("/login");
+  }
+  if (user.role !== "participant") {
+    redirect(getRoleHomePath(user.role));
   }
 
   const [registrations, memberships, certificates, notifications] = await Promise.all([

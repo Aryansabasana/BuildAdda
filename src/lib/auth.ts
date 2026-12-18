@@ -5,9 +5,9 @@ import crypto from "crypto";
 import { connectDB } from "./db";
 import { User, type UserRole } from "@/models/User";
 
-const COOKIE_NAME = "hackora_session";
+const COOKIE_NAME = "buildadda_session";
 const secretKey = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "hackora-dev-secret-change-in-production-9f8e7d6c5b4a3210"
+  process.env.AUTH_SECRET || "buildadda-dev-secret-change-in-production-9f8e7d6c5b4a3210"
 );
 
 export interface SessionPayload {
@@ -115,6 +115,19 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
     portfolioUrl: user.portfolioUrl || "",
     status: user.status,
   };
+}
+
+export function getRoleHomePath(role: UserRole): string {
+  switch (role) {
+    case "admin":
+      return "/admin";
+    case "judge":
+      return "/judge";
+    case "organizer":
+      return "/organizer";
+    default:
+      return "/dashboard";
+  }
 }
 
 export async function requireAuth(allowedRoles?: UserRole[]): Promise<AuthUser> {

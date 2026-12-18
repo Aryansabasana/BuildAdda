@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
-import { ensureSeeded } from "@/lib/seed";
 import { Hackathon } from "@/models/Hackathon";
 
 export async function GET(req: Request) {
   try {
-    await ensureSeeded();
     await connectDB();
 
     const { searchParams } = new URL(req.url);

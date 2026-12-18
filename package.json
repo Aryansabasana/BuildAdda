@@ -1,12 +1,13 @@
 {
-  "name": "hackora",
+  "name": "buildadda",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "init:accounts": "node scripts/init-accounts.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

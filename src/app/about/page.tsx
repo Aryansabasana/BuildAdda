@@ -16,7 +16,7 @@ const principles = [
   {
     num: "02",
     title: "Verifiable Championship Credentials",
-    body: "Every winner, finalist, and participant certificate issued on HACKORA carries a unique verification ID backed by our public credential registry.",
+    body: "Every winner, finalist, and participant certificate issued on BuildAdda carries a unique verification ID backed by our public credential registry.",
   },
   {
     num: "03",
@@ -46,12 +46,12 @@ export default async function AboutPage() {
 
       <main className="flex-1 max-w-[1320px] mx-auto w-full px-5 md:px-10 py-16 md:py-24">
         <div className="max-w-3xl pb-16">
-          <p className="editorial-label text-[#FF5500] mb-4">About HACKORA</p>
+          <p className="editorial-label text-[#FF5500] mb-4">About BuildAdda</p>
           <h1 className="arena-display text-[52px] md:text-[74px] text-[#F8FAFC]">
             The global arena for builders who <span className="text-[#C8FF00]">ship.</span>
           </h1>
           <p className="mt-6 text-[17px] leading-relaxed text-[#B4BCCB]">
-            HACKORA merges esports-grade competition energy with production hackathon
+            BuildAdda merges esports-grade competition energy with production hackathon
             operations—connecting ambitious developers, designers, and organizers across the
             world.
           </p>

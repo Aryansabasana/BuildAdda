@@ -27,7 +27,7 @@ interface AdminProps {
       _id: string;
       name: string;
       email: string;
-      role: "participant" | "organizer" | "admin";
+      role: "participant" | "organizer" | "judge" | "admin";
       emailVerified: boolean;
       organization: string;
       status: "active" | "suspended";
@@ -90,7 +90,7 @@ export function AdminDashboardClient({ initialData }: AdminProps) {
   const [catName, setCatName] = useState("");
   const [catDesc, setCatDesc] = useState("");
 
-  const [platformName, setPlatformName] = useState(data.settings?.platformName || "HACKORA");
+  const [platformName, setPlatformName] = useState(data.settings?.platformName || "BuildAdda");
   const [tagline, setTagline] = useState(
     data.settings?.tagline || "Where builders become innovators."
   );
@@ -100,7 +100,7 @@ export function AdminDashboardClient({ initialData }: AdminProps) {
   const [allowReg, setAllowReg] = useState(data.settings?.allowPublicRegistration ?? true);
   const [maintenance, setMaintenance] = useState(data.settings?.maintenanceMode ?? false);
   const [supportEmail, setSupportEmail] = useState(
-    data.settings?.supportEmail || "ops@hackora.dev"
+    data.settings?.supportEmail || "ops@buildadda.dev"
   );
 
   async function refreshAdmin() {
@@ -358,6 +358,7 @@ export function AdminDashboardClient({ initialData }: AdminProps) {
                     >
                       <option value="participant">Participant</option>
                       <option value="organizer">Organizer</option>
+                      <option value="judge">Judge</option>
                       <option value="admin">Admin</option>
                     </select>
                   </td>

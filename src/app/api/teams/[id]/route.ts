@@ -51,7 +51,7 @@ export async function PATCH(
       const targetUser = await User.findOne({ email: targetEmail });
       if (!targetUser) {
         return NextResponse.json(
-          { error: `No registered HACKORA user found with email ${targetEmail}. Share invite code ${team.inviteCode} directly.` },
+          { error: `No registered BuildAdda user found with email ${targetEmail}. Share invite code ${team.inviteCode} directly.` },
           { status: 404 }
         );
       }

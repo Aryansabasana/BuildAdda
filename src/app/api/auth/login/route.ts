@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { connectDB } from "@/lib/db";
-import { ensureSeeded } from "@/lib/seed";
 import { User } from "@/models/User";
 import { verifyPassword, setSessionCookie } from "@/lib/auth";
 
@@ -12,7 +11,6 @@ const loginSchema = z.object({
 
 export async function POST(req: Request) {
   try {
-    await ensureSeeded();
     await connectDB();
 
     const body = await req.json();

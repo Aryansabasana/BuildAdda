@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HackathonDirectory } from "@/components/hackathons/HackathonDirectory";
-import { ensureSeeded } from "@/lib/seed";
+import { connectDB } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { Hackathon } from "@/models/Hackathon";
 
@@ -12,7 +12,7 @@ export default async function HackathonsPage({
 }: {
   searchParams: Promise<{ category?: string }>;
 }) {
-  await ensureSeeded();
+  await connectDB();
   const currentUser = await getCurrentUser();
   const params = await searchParams;
 

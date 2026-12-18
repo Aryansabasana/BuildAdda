@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Countdown } from "@/components/ui/Countdown";
 import { StatusTag } from "@/components/ui/StatusTag";
 import { RegisterPanel } from "@/components/hackathons/RegisterPanel";
-import { ensureSeeded } from "@/lib/seed";
+import { connectDB } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { Hackathon } from "@/models/Hackathon";
 import { Sponsor } from "@/models/Sponsor";
@@ -20,7 +20,7 @@ export default async function HackathonDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  await ensureSeeded();
+  await connectDB();
   const { slug } = await params;
   const currentUser = await getCurrentUser();
 

@@ -58,12 +58,12 @@ export interface IPlatformSetting extends Document {
 const PlatformSettingSchema = new Schema<IPlatformSetting>(
   {
     key: { type: String, required: true, unique: true, default: "global" },
-    platformName: { type: String, default: "HACKORA" },
+    platformName: { type: String, default: "BuildAdda" },
     tagline: { type: String, default: "Where builders become innovators." },
     requireHackathonApproval: { type: Boolean, default: true },
     allowPublicRegistration: { type: Boolean, default: true },
     maintenanceMode: { type: Boolean, default: false },
-    supportEmail: { type: String, default: "ops@hackora.dev" },
+    supportEmail: { type: String, default: "ops@buildadda.dev" },
   },
   { timestamps: true }
 );

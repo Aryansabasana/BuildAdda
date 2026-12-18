@@ -6,7 +6,7 @@ import { Logo } from "@/components/ui/Logo";
 import { StatusTag } from "@/components/ui/StatusTag";
 import { Button } from "@/components/ui/Button";
 import { CertificateDownloadButton } from "@/components/certificates/CertificateDownloadButton";
-import { ensureSeeded } from "@/lib/seed";
+import { connectDB } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { Certificate } from "@/models/Certificate";
 import { formatDate } from "@/lib/utils";
@@ -18,7 +18,7 @@ export default async function VerifyCertificateDetailPage({
 }: {
   params: Promise<{ certificateId: string }>;
 }) {
-  await ensureSeeded();
+  await connectDB();
   const { certificateId } = await params;
   const currentUser = await getCurrentUser();
   const normalizedId = decodeURIComponent(certificateId).toUpperCase().trim();
@@ -71,7 +71,7 @@ export default async function VerifyCertificateDetailPage({
           <div className="space-y-8">
             <div className="border border-[#C8FF00]/50 bg-[#C8FF00]/10 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 font-mono text-[12px] font-semibold text-[#C8FF00]">
-                <Check className="w-4 h-4" /> VERIFIED HACKORA CREDENTIAL
+                <Check className="w-4 h-4" /> VERIFIED BUILDADDA CREDENTIAL
               </div>
               <span className="font-mono text-[12px] text-[#C8FF00]">
                 ID: {cert.certificateId}
@@ -130,7 +130,7 @@ export default async function VerifyCertificateDetailPage({
 
             <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="text-[13px] text-[#7C8598]">
-                Issued on {formatDate(cert.issuedAt)} and permanently recorded in the HACKORA
+                Issued on {formatDate(cert.issuedAt)} and permanently recorded in the BuildAdda
                 MongoDB registry.
               </p>
               <CertificateDownloadButton

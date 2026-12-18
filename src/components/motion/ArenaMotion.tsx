@@ -124,13 +124,15 @@ export function Hero3DArenaCore({
   activeEventTitle,
   prizePool,
   builderCount,
+  hasLiveEvent,
 }: {
-  activeEventTitle: string;
-  prizePool: string;
-  builderCount: number;
+  activeEventTitle?: string;
+  prizePool?: string;
+  builderCount?: number;
+  hasLiveEvent: boolean;
 }) {
   return (
-    <div className="relative w-full h-[360px] sm:h-[420px] lg:h-[480px] flex items-center justify-center select-none overflow-hidden border border-[#232734] bg-[#0D0F14]">
+    <div className="relative w-full h-[340px] sm:h-[390px] lg:h-[430px] flex items-center justify-center select-none overflow-hidden border border-[#232734] bg-[#0D0F14]">
       {/* Subtle tactical background grid & controlled spotlight */}
       <div className="absolute inset-0 arena-grid-bg opacity-80" />
       <div
@@ -145,7 +147,7 @@ export function Hero3DArenaCore({
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 42, repeat: Infinity, ease: "linear" }}
-        className="relative w-60 h-60 sm:w-72 sm:h-72 border border-dashed border-[#363C50] rounded-full flex items-center justify-center"
+        className="relative w-56 h-56 sm:w-68 sm:h-68 border border-dashed border-[#363C50] rounded-full flex items-center justify-center"
       >
         <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#C8FF00]" />
         <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#FF5500]" />
@@ -155,10 +157,10 @@ export function Hero3DArenaCore({
       <motion.div
         animate={{ rotate: -360 }}
         transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-        className="absolute w-44 h-44 sm:w-52 sm:h-52 border border-[#38BDF8]/40 rounded-full flex items-center justify-center"
+        className="absolute w-40 h-40 sm:w-48 sm:h-48 border border-[#38BDF8]/40 rounded-full flex items-center justify-center"
       >
-        <div className="w-32 h-32 sm:w-36 sm:h-36 border border-[#FF5500]/70 rotate-45 flex items-center justify-center bg-[#07070A]/60">
-          <div className="w-16 h-16 border border-[#C8FF00] -rotate-45 flex items-center justify-center">
+        <div className="w-28 h-28 sm:w-32 sm:h-32 border border-[#FF5500]/70 rotate-45 flex items-center justify-center bg-[#07070A]/60">
+          <div className="w-14 h-14 border border-[#C8FF00] -rotate-45 flex items-center justify-center">
             <div className="w-3 h-3 bg-[#FF5500]" />
           </div>
         </div>
@@ -173,10 +175,10 @@ export function Hero3DArenaCore({
       >
         <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C8FF00]">
           <span className="w-1.5 h-1.5 bg-[#C8FF00] animate-pulse" />
-          ARENA TELEMETRY // LIVE
+          {hasLiveEvent ? "FEATURED ARENA // LIVE" : "ARENA ENGINE // ONLINE"}
         </div>
-        <div className="mt-1 font-mono text-[12px] text-[#F8FAFC] truncate max-w-[210px]">
-          {activeEventTitle}
+        <div className="mt-1 font-mono text-[12px] text-[#F8FAFC] truncate max-w-[220px]">
+          {hasLiveEvent ? activeEventTitle : "Ready for event launch"}
         </div>
       </motion.div>
 
@@ -187,22 +189,34 @@ export function Hero3DArenaCore({
         transition={{ duration: 0.6, delay: 0.35 }}
         className="absolute bottom-4 right-4 border border-[#FF5500]/50 bg-[#07070A]/95 px-4 py-3"
       >
-        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7C8598]">
-          ACTIVE POOL / BUILDERS
-        </div>
-        <div className="mt-1 flex items-baseline gap-3">
-          <span className="font-display text-[28px] font-extrabold text-[#C8FF00] leading-none tabular-num">
-            {prizePool}
-          </span>
-          <span className="font-mono text-[11px] text-[#38BDF8] tabular-num">
-            {builderCount} COMPETITORS
-          </span>
-        </div>
+        {hasLiveEvent ? (
+          <>
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7C8598]">
+              ACTIVE POOL / BUILDERS
+            </div>
+            <div className="mt-1 flex items-baseline gap-3">
+              <span className="font-display text-[28px] font-extrabold text-[#C8FF00] leading-none tabular-num">
+                {prizePool}
+              </span>
+              <span className="font-mono text-[11px] text-[#38BDF8] tabular-num">
+                {builderCount ?? 0} COMPETITORS
+              </span>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7C8598]">
+              ARENA STATUS
+            </div>
+            <div className="mt-1 font-display text-[22px] font-extrabold text-[#C8FF00] leading-none">
+              PARTICIPANT DISCOVERY
+            </div>
+          </>
+        )}
       </motion.div>
 
-      {/* Bottom Left Coordinates */}
       <div className="hidden sm:block absolute bottom-4 left-4 font-mono text-[10px] tracking-[0.14em] text-[#7C8598]">
-        SYS.CORE // 01-AX // READY
+        BUILDADDA // CORE
       </div>
     </div>
   );

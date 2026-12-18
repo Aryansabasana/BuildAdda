@@ -1,10 +1,8 @@
 import { redirect } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Button } from "@/components/ui/Button";
 import { OrganizerDashboardClient } from "@/components/organizer/OrganizerDashboardClient";
-import { ensureSeeded } from "@/lib/seed";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, getRoleHomePath } from "@/lib/auth";
 import { Hackathon } from "@/models/Hackathon";
 import { Registration } from "@/models/Registration";
 import { Team } from "@/models/Team";
@@ -17,47 +15,13 @@ import "@/models/User";
 export const dynamic = "force-dynamic";
 
 export default async function OrganizerPage() {
-  await ensureSeeded();
   const user = await getCurrentUser();
   if (!user) {
     redirect("/login");
   }
 
   if (user.role !== "organizer" && user.role !== "admin") {
-    return (
-      <div className="min-h-screen flex flex-col bg-[#07070A] text-[#F8FAFC]">
-        <Navbar
-          initialUser={{
-            id: user.id,
-            name: user.name,
-            email: user.email,
-            role: user.role,
-            emailVerified: user.emailVerified,
-          }}
-        />
-        <main className="flex-1 max-w-[1320px] mx-auto w-full px-5 md:px-10 py-20">
-          <div className="max-w-lg border border-[#232734] bg-[#0D0F14] p-8">
-            <p className="editorial-label text-[#FF5500] mb-2">Role Restricted</p>
-            <h1 className="arena-display text-[38px] text-[#F8FAFC]">
-              Organizer access required.
-            </h1>
-            <p className="mt-3 text-[14px] text-[#B4BCCB] leading-relaxed">
-              You are currently signed in as a <strong>Participant</strong>. Sign in with an
-              Organizer account or register a new Organizer profile to host and manage hackathons.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/dashboard" variant="primary" size="sm">
-                Go to Builder Console
-              </Button>
-              <Button href="/login" variant="secondary" size="sm">
-                Switch Account
-              </Button>
-            </div>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
+    redirect(getRoleHomePath(user.role));
   }
 
   const hackFilter = user.role === "admin" ? {} : { organizerId: user.id };

@@ -12,6 +12,9 @@ export async function POST(req: Request) {
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    if (user.role === "participant") {
+      return NextResponse.json({ error: "Judge permission required." }, { status: 403 });
+    }
 
     const body = await req.json();
     const submissionId = String(body.submissionId || "");

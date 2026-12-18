@@ -122,7 +122,7 @@ export default function ProfileSetupPage() {
                 type="text"
                 value={organization}
                 onChange={(e) => setOrganization(e.target.value)}
-                placeholder="Stanford University / Foundry Systems"
+                placeholder="University or Organization"
                 className="w-full border border-[#232734] bg-[#0D0F14] px-4 py-3 text-[14px] text-[#F8FAFC] focus:border-[#C8FF00] focus:outline-none"
               />
             </div>

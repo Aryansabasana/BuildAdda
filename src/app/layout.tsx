@@ -22,8 +22,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "HACKORA — Futuristic Global Hackathon Arena",
-    template: "%s — HACKORA",
+    default: "BuildAdda — Futuristic Global Hackathon Arena",
+    template: "%s — BuildAdda",
   },
   description:
     "Think big. Build bold. Break limits. Compete in high-stakes engineering hackathons, form squads, ship real software, and claim verified championship credentials.",

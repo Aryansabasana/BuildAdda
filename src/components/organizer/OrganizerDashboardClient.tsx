@@ -612,7 +612,7 @@ export function OrganizerDashboardClient({ initialData }: OrganizerDashboardProp
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Foundry Distributed Systems Jam"
+                  placeholder="Hackathon title"
                   className={inputClass}
                 />
               </div>
@@ -1135,7 +1135,7 @@ export function OrganizerDashboardClient({ initialData }: OrganizerDashboardProp
                 required
                 value={judgeEmail}
                 onChange={(e) => setJudgeEmail(e.target.value)}
-                placeholder="Judge's HACKORA email (e.g. priya@hackora.dev)"
+                placeholder="Judge's registered BuildAdda email"
                 className={inputClass}
               />
               <div className="grid grid-cols-2 gap-3">

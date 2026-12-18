@@ -3,17 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, Zap } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Zap } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/Button";
-
-const demoAccounts = [
-  { label: "Participant", email: "builder@hackora.dev", note: "Elena Vance · Active squads & certs" },
-  { label: "Organizer", email: "organizer@hackora.dev", note: "Maya Lin · Foundry Systems" },
-  { label: "Judge", email: "priya@hackora.dev", note: "Priya Sharma · Assigned rubrics" },
-  { label: "Administrator", email: "admin@hackora.dev", note: "Aarav Mehta · Platform ops" },
-];
 
 export default function LoginPage() {
   const router = useRouter();
@@ -22,28 +15,29 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function submitLogin(loginEmail: string, loginPassword: string, targetOverride?: string) {
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
     setError("");
     setLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
+        body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Sign in failed.");
+        setError(data.error || "Invalid email or password.");
         setLoading(false);
         return;
       }
 
-      if (targetOverride) {
-        router.push(targetOverride);
-      } else if (data.user.role === "admin") {
+      if (data.user.role === "admin") {
         router.push("/admin");
       } else if (data.user.role === "organizer") {
         router.push("/organizer");
+      } else if (data.user.role === "judge") {
+        router.push("/judge");
       } else {
         router.push("/dashboard");
       }
@@ -54,11 +48,6 @@ export default function LoginPage() {
     }
   }
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    submitLogin(email, password);
-  }
-
   return (
     <div className="min-h-screen flex flex-col bg-[#07070A] text-[#F8FAFC]">
       <Navbar />
@@ -67,11 +56,11 @@ export default function LoginPage() {
           <div className="lg:col-span-6 lg:pr-8">
             <p className="editorial-label text-[#FF5500] mb-3">01 // Arena Access</p>
             <h1 className="arena-display text-[50px] md:text-[64px] text-[#F8FAFC]">
-              Sign in to <span className="text-[#C8FF00]">HACKORA.</span>
+              Sign in to <span className="text-[#C8FF00]">BuildAdda.</span>
             </h1>
             <p className="mt-3 text-[15px] text-[#B4BCCB] leading-relaxed">
-              Access your builder console, squad invite codes, organizer command center, or
-              judging portal.
+              Sign in with your registered email and password to enter your dashboard and manage
+              your competitions.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-5 border-t border-[#232734] pt-8">
@@ -121,62 +110,57 @@ export default function LoginPage() {
 
               <Button type="submit" disabled={loading} variant="primary" size="lg" className="w-full">
                 <Zap className="w-4 h-4" />
-                <span>{loading ? "Authenticating..." : "Enter Arena"}</span>
+                <span>{loading ? "Authenticating..." : "Sign In"}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Button>
             </form>
 
             <p className="mt-6 text-[13px] text-[#7C8598]">
-              New to HACKORA?{" "}
+              New to BuildAdda?{" "}
               <Link
                 href="/register"
                 className="text-[#C8FF00] font-medium underline underline-offset-4 hover:text-[#FF5500]"
               >
-                Create an account
+                Create a participant account
               </Link>
             </p>
           </div>
 
           <div className="lg:col-span-6 border border-[#232734] bg-[#0D0F14] p-7 md:p-9">
-            <p className="editorial-label text-[#38BDF8] mb-2">Quick Role Switchboard</p>
-            <h2 className="arena-display text-[34px] text-[#F8FAFC] mb-2">
-              Instant <span className="text-[#FF5500]">sandbox access.</span>
-            </h2>
-            <p className="text-[13px] text-[#B4BCCB] mb-6 leading-relaxed">
-              Launch directly into any seeded role to test real MongoDB teams, organizer analytics,
-              judging rubrics, and admin governance.
+            <p className="editorial-label text-[#38BDF8] flex items-center gap-2 mb-2">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C8FF00]" /> Builder Workspace
             </p>
-
-            <div className="border border-[#232734] divide-y divide-[#232734] bg-[#07070A]">
-              {demoAccounts.map((acc) => (
-                <div
-                  key={acc.email}
-                  className="p-4 flex items-center justify-between gap-4 hover:bg-[#141720] transition-colors"
-                >
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#FF5500]">
-                        {acc.label}
-                      </span>
-                      <span className="font-mono text-[12px] text-[#F8FAFC]">{acc.email}</span>
-                    </div>
-                    <p className="text-[12px] text-[#7C8598] mt-0.5">{acc.note}</p>
+            <h2 className="arena-display text-[34px] text-[#F8FAFC] mb-3">
+              Ready to <span className="text-[#FF5500]">compete.</span>
+            </h2>
+            <p className="text-[14px] text-[#B4BCCB] leading-relaxed mb-6">
+              Sign in once to access your personalized competition workspace, live event updates,
+              and verifiable certificates.
+            </p>
+            <div className="border border-[#232734] bg-[#07070A] divide-y divide-[#232734]">
+              {[
+                {
+                  title: "Upcoming Hackathons",
+                  desc: "Discover active coding competitions and lock your registration before deadlines.",
+                },
+                {
+                  title: "Squad Management",
+                  desc: "Create a team, generate invite codes, and coordinate roles before code freeze.",
+                },
+                {
+                  title: "Project Submissions",
+                  desc: "Submit your GitHub repository, live deployment, demo video, and presentation deck.",
+                },
+                {
+                  title: "Verified Certificates",
+                  desc: "Access official competition credentials and downloadable PDF awards.",
+                },
+              ].map((item) => (
+                <div key={item.title} className="p-4">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#C8FF00]">
+                    {item.title}
                   </div>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="secondary"
-                    disabled={loading}
-                    onClick={() =>
-                      submitLogin(
-                        acc.email,
-                        "Hackora123!",
-                        acc.label === "Judge" ? "/judge" : undefined
-                      )
-                    }
-                  >
-                    Enter
-                  </Button>
+                  <p className="text-[13px] text-[#B4BCCB] mt-1">{item.desc}</p>
                 </div>
               ))}
             </div>

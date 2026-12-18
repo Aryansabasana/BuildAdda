@@ -35,13 +35,13 @@ export function downloadCertificatePdf(cert: CertificatePdfData): void {
   doc.setLineWidth(0.75);
   doc.rect(46, 46, width - 92, height - 92);
 
-  // Orange accent square mark next to HACKORA
+  // Orange accent square mark next to BUILDADDA
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
   doc.setTextColor(17, 17, 17);
-  doc.text("HACKORA", 72, 88, { charSpace: 3 });
+  doc.text("BUILDADDA", 72, 88, { charSpace: 3 });
   doc.setFillColor(255, 77, 28);
-  doc.rect(164, 81, 6, 6, "F");
+  doc.rect(182, 81, 6, 6, "F");
 
   // Certificate type label top right
   doc.setFont("courier", "normal");
